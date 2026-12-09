@@ -1,0 +1,123 @@
+/// Home table for all DAX measures.
+table _Measures
+
+	measure 'Gross Sales' = SUM(fct_order_unit_economics[gross_sales_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Cancelled Sales' = SUM(fct_order_unit_economics[cancelled_sales_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Seller Payouts' = SUM(fct_order_unit_economics[seller_payout_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Commission Revenue' = SUM(fct_order_unit_economics[commission_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Shipping Fees' = SUM(fct_order_unit_economics[shipping_fee_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Marketplace Net Revenue' = [Commission Revenue] + [Shipping Fees]
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Carrier Cost' = SUM(fct_order_unit_economics[carrier_cost_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Payment Fees' = SUM(fct_order_unit_economics[payment_fee_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure Refunds = SUM(fct_order_unit_economics[refund_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'SLA Refunds' = SUM(fct_order_unit_economics[sla_refund_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Other Refunds' = [Refunds] - [SLA Refunds]
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Net Contribution' = SUM(fct_order_unit_economics[net_contribution_eur])
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure 'Contribution Before Refunds' = [Net Contribution] + [Refunds]
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	measure Net_Contribution_Margin_Pct = DIVIDE([Net Contribution], [Gross Sales])
+		formatString: 0.0%
+		displayFolder: KPIs
+
+	measure Contribution_Margin_Before_Refunds_Pct = DIVIDE([Contribution Before Refunds], [Gross Sales])
+		formatString: 0.0%
+		displayFolder: KPIs
+
+	measure 'Margin Leakage pp' = [Contribution_Margin_Before_Refunds_Pct] - [Net_Contribution_Margin_Pct]
+		formatString: 0.0%
+		displayFolder: KPIs
+
+	measure Orders = DISTINCTCOUNT(fct_order_unit_economics[order_id])
+		formatString: #,0
+		displayFolder: Delivery
+
+	measure 'Delivered Orders' = CALCULATE(DISTINCTCOUNT(fct_order_unit_economics[order_id]), NOT ISBLANK(fct_order_unit_economics[delivered_customer_at]))
+		formatString: #,0
+		displayFolder: Delivery
+
+	measure 'SLA Breached Orders' = CALCULATE(DISTINCTCOUNT(fct_order_unit_economics[order_id]), fct_order_unit_economics[is_sla_breach] = TRUE())
+		formatString: #,0
+		displayFolder: Delivery
+
+	measure Last_Mile_SLA_Breach_Rate = DIVIDE([SLA Breached Orders], [Delivered Orders])
+		formatString: 0.0%
+		displayFolder: Delivery
+
+	measure 'Carrier Caused Breach Rate' = DIVIDE(CALCULATE(DISTINCTCOUNT(fct_order_unit_economics[order_id]), fct_order_unit_economics[breach_cause] = "carrier_transit_delay"), [Delivered Orders])
+		formatString: 0.0%
+		displayFolder: Delivery
+
+	measure 'Late Dispatch Rate' = DIVIDE(CALCULATE(DISTINCTCOUNT(fct_order_unit_economics[order_id]), fct_order_unit_economics[is_seller_late_dispatch] = TRUE()), [Orders])
+		formatString: 0.0%
+		displayFolder: Delivery
+
+	measure 'SLA Refund per Delivered Order' = DIVIDE([SLA Refunds], [Delivered Orders])
+		formatString: #,0.00 €
+		displayFolder: Delivery
+
+	measure 'Average Review Score' = AVERAGE(fct_order_unit_economics[review_score])
+		formatString: 0.00
+		displayFolder: Delivery
+
+	measure 'Waterfall Amount' =
+			VAR step = SELECTEDVALUE('Waterfall Step'[Step])
+			RETURN
+			    SWITCH(
+			        step,
+			        "Commission revenue", [Commission Revenue],
+			        "Shipping fees", [Shipping Fees],
+			        "Carrier cost", -[Carrier Cost],
+			        "Payment fees", -[Payment Fees],
+			        "Other refunds", -[Other Refunds],
+			        "SLA refunds", -[SLA Refunds]
+			    )
+		formatString: #,0 €
+		displayFolder: Waterfall
+
+	column placeholder
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: [placeholder]
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("placeholder", BLANK())

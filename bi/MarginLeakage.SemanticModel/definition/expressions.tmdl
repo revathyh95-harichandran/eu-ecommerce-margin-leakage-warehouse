@@ -1,0 +1,5 @@
+/// Snowflake account host, e.g. <org>-<account>.snowflakecomputing.com (AWS eu-central-1).
+expression SnowflakeServer = "your-account.eu-central-1.snowflakecomputing.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+/// Warehouse used for the import refresh (XSMALL, auto-suspend 60 s).
+expression SnowflakeWarehouse = "BI_WH" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]

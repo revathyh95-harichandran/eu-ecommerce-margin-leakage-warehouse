@@ -1,0 +1,34 @@
+/// Product dimension.
+table dim_products
+
+	column product_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PRODUCT_ID
+
+	column product_category_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PRODUCT_CATEGORY_NAME
+
+	column product_weight_g
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: PRODUCT_WEIGHT_G
+
+	column parcel_size_band
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PARCEL_SIZE_BAND
+
+	partition dim_products = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
+				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
+				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
+				    Data = ProdSchema{[Name = "DIM_PRODUCTS", Kind = "Table"]}[Data]
+				in
+				    Data

@@ -1,0 +1,17 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: de-DE
+
+ref table _Measures
+ref table 'Waterfall Step'
+ref table fct_order_unit_economics
+ref table dim_sellers
+ref table dim_customers
+ref table dim_products
+ref table dim_carriers
+ref table dim_date
+
+ref role 'Country Manager DE'
+ref role 'Country Manager Dynamic'

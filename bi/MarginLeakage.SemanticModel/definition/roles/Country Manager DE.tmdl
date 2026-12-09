@@ -1,0 +1,5 @@
+/// Row-level security example: the German country manager sees only orders shipped to Germany.
+role 'Country Manager DE'
+	modelPermission: read
+
+	tablePermission fct_order_unit_economics = [customer_country] = "DE"

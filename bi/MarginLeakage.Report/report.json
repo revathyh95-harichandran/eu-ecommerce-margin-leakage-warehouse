@@ -1,0 +1,14 @@
+{
+  "config": "{\"version\":\"5.59\",\"themeCollection\":{}}",
+  "layoutOptimization": 0,
+  "sections": [
+    {
+      "name": "MarginOverview",
+      "displayName": "Margin Overview",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "visualContainers": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+/// Customer dimension. Hashed identifiers are deliberately not imported (data minimisation).
+table dim_customers
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID
+
+	column customer_zip_code_prefix
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ZIP_CODE_PREFIX
+
+	column customer_city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CUSTOMER_CITY
+
+	column customer_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CUSTOMER_COUNTRY
+
+	column customer_created_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: CUSTOMER_CREATED_DATE
+
+	partition dim_customers = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
+				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
+				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
+				    Data = ProdSchema{[Name = "DIM_CUSTOMERS", Kind = "Table"]}[Data]
+				in
+				    Data

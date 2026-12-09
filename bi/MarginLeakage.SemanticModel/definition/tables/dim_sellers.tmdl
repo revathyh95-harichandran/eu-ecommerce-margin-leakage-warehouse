@@ -1,0 +1,70 @@
+/// SCD Type 2 seller dimension: one row per tier/commission version.
+table dim_sellers
+
+	column seller_sk
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SELLER_SK
+
+	column seller_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SELLER_ID
+
+	column seller_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SELLER_NAME
+
+	column seller_city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SELLER_CITY
+
+	column seller_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SELLER_COUNTRY
+
+	column fulfillment_tier
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FULFILLMENT_TIER
+
+	column commission_rate
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: sum
+		sourceColumn: COMMISSION_RATE
+
+	column valid_from
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: VALID_FROM
+
+	column valid_to
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: VALID_TO
+
+	column is_current
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_CURRENT
+
+	column version_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: VERSION_NUMBER
+
+	partition dim_sellers = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
+				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
+				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
+				    Data = ProdSchema{[Name = "DIM_SELLERS", Kind = "Table"]}[Data]
+				in
+				    Data

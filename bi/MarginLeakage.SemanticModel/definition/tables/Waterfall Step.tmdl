@@ -1,0 +1,24 @@
+/// Disconnected axis for the financial waterfall visual (Commission -> Net contribution).
+table 'Waterfall Step'
+
+	column Step
+		dataType: string
+		summarizeBy: none
+		sourceColumn: [Step]
+		sortByColumn: 'Sort Order'
+
+	column 'Sort Order'
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: [Sort Order]
+
+	partition 'Waterfall Step' = calculated
+		mode: import
+		source =
+				DATATABLE(
+					"Step", STRING, "Sort Order", INTEGER,
+					{
+						{ "Commission revenue", 1 }, { "Shipping fees", 2 }, { "Carrier cost", 3 },
+						{ "Payment fees", 4 }, { "Other refunds", 5 }, { "SLA refunds", 6 }
+					}
+				)

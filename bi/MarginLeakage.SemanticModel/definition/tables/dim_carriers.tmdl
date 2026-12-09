@@ -1,0 +1,42 @@
+/// Last-mile carrier rate card.
+table dim_carriers
+
+	column carrier_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CARRIER_NAME
+
+	column base_cost_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: BASE_COST_EUR
+
+	column per_kg_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: PER_KG_EUR
+
+	column cross_border_surcharge_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: CROSS_BORDER_SURCHARGE_EUR
+
+	column contracted_sla_days
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: CONTRACTED_SLA_DAYS
+
+	partition dim_carriers = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
+				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
+				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
+				    Data = ProdSchema{[Name = "DIM_CARRIERS", Kind = "Table"]}[Data]
+				in
+				    Data

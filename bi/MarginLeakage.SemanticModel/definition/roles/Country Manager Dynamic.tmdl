@@ -1,0 +1,5 @@
+/// Dynamic RLS: maps the signed-in user's e-mail domain suffix to a market, e.g. anna@de.example -> DE.
+role 'Country Manager Dynamic'
+	modelPermission: read
+
+	tablePermission fct_order_unit_economics = [customer_country] = UPPER(MID(USERPRINCIPALNAME(), SEARCH("@", USERPRINCIPALNAME()) + 1, 2))

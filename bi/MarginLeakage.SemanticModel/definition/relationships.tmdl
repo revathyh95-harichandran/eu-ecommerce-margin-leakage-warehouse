@@ -1,0 +1,19 @@
+relationship fct_to_sellers
+	fromColumn: fct_order_unit_economics.seller_sk
+	toColumn: dim_sellers.seller_sk
+
+relationship fct_to_customers
+	fromColumn: fct_order_unit_economics.customer_id
+	toColumn: dim_customers.customer_id
+
+relationship fct_to_products
+	fromColumn: fct_order_unit_economics.product_id
+	toColumn: dim_products.product_id
+
+relationship fct_to_carriers
+	fromColumn: fct_order_unit_economics.carrier_name
+	toColumn: dim_carriers.carrier_name
+
+relationship fct_to_date
+	fromColumn: fct_order_unit_economics.purchase_date
+	toColumn: dim_date.date_day

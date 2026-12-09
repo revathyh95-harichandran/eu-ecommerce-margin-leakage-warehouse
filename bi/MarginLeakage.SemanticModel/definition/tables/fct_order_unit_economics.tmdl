@@ -1,0 +1,182 @@
+/// Gold fact. Grain: one row per order item. Import mode, refreshed only after dbt tests pass.
+table fct_order_unit_economics
+
+	column order_item_sk
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ORDER_ITEM_SK
+
+	column order_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ORDER_ID
+
+	column customer_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CUSTOMER_ID
+
+	column product_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: PRODUCT_ID
+
+	column seller_sk
+		dataType: string
+		summarizeBy: none
+		sourceColumn: SELLER_SK
+
+	column carrier_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CARRIER_NAME
+
+	column purchase_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: PURCHASE_DATE
+
+	column delivered_customer_at
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: DELIVERED_CUSTOMER_AT
+
+	column estimated_delivery_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: ESTIMATED_DELIVERY_DATE
+
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: ORDER_STATUS
+
+	column customer_country
+		dataType: string
+		summarizeBy: none
+		sourceColumn: CUSTOMER_COUNTRY
+
+	column is_cross_border
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_CROSS_BORDER
+
+	column is_cancelled
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_CANCELLED
+
+	column fulfillment_tier_at_order
+		dataType: string
+		summarizeBy: none
+		sourceColumn: FULFILLMENT_TIER_AT_ORDER
+
+	column commission_rate_at_order
+		dataType: double
+		formatString: 0.0%
+		summarizeBy: sum
+		sourceColumn: COMMISSION_RATE_AT_ORDER
+
+	column delivery_delay_days
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: DELIVERY_DELAY_DAYS
+
+	column is_sla_breach
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_SLA_BREACH
+
+	column is_seller_late_dispatch
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_SELLER_LATE_DISPATCH
+
+	column breach_cause
+		dataType: string
+		summarizeBy: none
+		sourceColumn: BREACH_CAUSE
+
+	column review_score
+		dataType: double
+		formatString: 0.0
+		summarizeBy: sum
+		sourceColumn: REVIEW_SCORE
+
+	column gross_sales_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: GROSS_SALES_EUR
+
+	column gmv_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: GMV_EUR
+
+	column shipping_fee_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: SHIPPING_FEE_EUR
+
+	column cancelled_sales_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: CANCELLED_SALES_EUR
+
+	column commission_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: COMMISSION_EUR
+
+	column seller_payout_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: SELLER_PAYOUT_EUR
+
+	column carrier_cost_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: CARRIER_COST_EUR
+
+	column payment_fee_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: PAYMENT_FEE_EUR
+
+	column refund_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: REFUND_EUR
+
+	column sla_refund_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: SLA_REFUND_EUR
+
+	column net_contribution_eur
+		dataType: decimal
+		formatString: #,0.00 €
+		summarizeBy: sum
+		sourceColumn: NET_CONTRIBUTION_EUR
+
+	partition fct_order_unit_economics = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
+				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
+				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
+				    Data = ProdSchema{[Name = "FCT_ORDER_UNIT_ECONOMICS", Kind = "Table"]}[Data]
+				in
+				    Data

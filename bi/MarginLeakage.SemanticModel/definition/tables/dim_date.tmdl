@@ -1,0 +1,60 @@
+/// Calendar dimension (marked as date table).
+table dim_date
+	dataCategory: Time
+
+	column date_day
+		dataType: dateTime
+		isKey
+		formatString: dd.mm.yyyy
+		summarizeBy: none
+		sourceColumn: DATE_DAY
+
+	column year_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: YEAR_NUMBER
+
+	column quarter_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: QUARTER_NUMBER
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: MONTH_NUMBER
+
+	column month_start_date
+		dataType: dateTime
+		summarizeBy: none
+		sourceColumn: MONTH_START_DATE
+
+	column iso_week_number
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ISO_WEEK_NUMBER
+
+	column is_weekend
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_WEEKEND
+
+	column is_peak_season
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: IS_PEAK_SEASON
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
+				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
+				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
+				    Data = ProdSchema{[Name = "DIM_DATE", Kind = "Table"]}[Data]
+				in
+				    Data
