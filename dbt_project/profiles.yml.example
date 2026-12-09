@@ -1,0 +1,29 @@
+# Copy to dbt_project/profiles.yml (git-ignored) or ~/.dbt/profiles.yml.
+# dev  = local DuckDB file (free, used in CI)
+# prod = Snowflake on AWS eu-central-1 (Frankfurt); all secrets come from env vars.
+eu_margin_leakage:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      database: warehouse
+      schema: prod
+      threads: 4
+      extensions:
+        - icu
+      settings:
+        TimeZone: UTC
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"          # e.g. ab12345.eu-central-1
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      authenticator: snowflake_jwt
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      role: TRANSFORM_ROLE
+      warehouse: TRANSFORM_WH
+      database: PROD
+      schema: MARTS
+      threads: 4
+      client_session_keep_alive: false
+      query_tag: dbt_eu_margin_leakage

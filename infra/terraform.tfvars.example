@@ -1,0 +1,4 @@
+# Copy to terraform.tfvars (git-ignored values stay local).
+project_prefix       = "MARGIN"
+warehouse_size       = "XSMALL"
+auto_suspend_seconds = 60

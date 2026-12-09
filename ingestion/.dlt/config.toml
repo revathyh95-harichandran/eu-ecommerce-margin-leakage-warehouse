@@ -1,0 +1,15 @@
+# dlt runtime configuration (no secrets here).
+[runtime]
+log_level = "WARNING"
+
+[normalize]
+workers = 1
+
+# Snowflake destination settings used when DESTINATION=snowflake.
+[destination.snowflake]
+query_tag = "dlt_eu_margin_leakage"
+
+[destination.snowflake.credentials]
+database = "RAW"
+warehouse = "INGEST_WH"
+role = "INGEST_ROLE"
