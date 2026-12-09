@@ -1,0 +1,92 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: One row per order (latest version), timestamps converted to Europe/Berlin.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests: [not_null]
+      - name: order_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [delivered, shipped, canceled, unavailable, refunded, created, approved, invoiced, processing]
+      - name: carrier_name
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('carrier_rate_card')
+                field: carrier_name
+
+  - name: stg_order_items
+    description: One row per order item with EUR amounts parsed from European text.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [order_id, order_item_id]
+    columns:
+      - name: price_eur
+        data_tests: [not_null, non_negative]
+      - name: freight_eur
+        data_tests: [not_null, non_negative]
+
+  - name: stg_payments
+    description: Payments; refunds carry negative amounts.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [order_id, payment_sequential]
+    columns:
+      - name: payment_value_eur
+        data_tests: [not_null]
+
+  - name: stg_reviews
+    description: Reviews without free text (data minimisation).
+    columns:
+      - name: review_id
+        data_tests: [unique, not_null]
+      - name: review_score
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: stg_customers
+    description: Customers with PII hashed (SHA-256 + salt) or removed.
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: customer_email_hash
+        data_tests: [sha256_hex]
+
+  - name: stg_sellers
+    description: Current seller master (latest state per seller).
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+      - name: fulfillment_tier
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Gold, Silver, Bronze]
+
+  - name: stg_products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+
+  - name: stg_geolocation
+    description: One row per postcode prefix and country.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [zip_code_prefix, country_code]
+
+  - name: stg_quarantine_events
+    description: Dead-letter queue without the raw payload.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]

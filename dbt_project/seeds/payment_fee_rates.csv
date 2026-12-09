@@ -1,0 +1,11 @@
+payment_type,fee_pct,fee_fixed_eur
+credit_card,0.0140,0.25
+paypal,0.0249,0.35
+klarna,0.0299,0.30
+sepa_debit,0.0035,0.20
+sofort,0.0090,0.00
+ideal,0.0000,0.29
+voucher,0.0000,0.00
+boleto,0.0100,0.00
+debit_card,0.0090,0.15
+not_defined,0.0000,0.00

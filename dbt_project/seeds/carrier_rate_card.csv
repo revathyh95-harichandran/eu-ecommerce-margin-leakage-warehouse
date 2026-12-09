@@ -1,0 +1,6 @@
+carrier_name,base_cost_eur,per_kg_eur,cross_border_surcharge_eur,contracted_sla_days
+NordParcel,4.90,0.40,2.50,2
+RheinExpress,4.60,0.45,2.80,2
+EuroLink Logistics,6.20,0.35,1.90,3
+CityHop Couriers,3.95,0.55,3.20,2
+AlpenFreight,5.80,0.42,2.20,3

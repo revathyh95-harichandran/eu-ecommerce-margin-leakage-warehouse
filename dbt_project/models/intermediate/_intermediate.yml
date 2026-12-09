@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_orders_timeline_checked
+    description: Orders with multi-stage timeline checks (purchased <= approved <= shipped <= delivered).
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: timeline_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [valid, missing_purchase_time, shipped_before_purchase, delivered_before_shipped, delivered_before_purchase, approved_before_purchase]
+
+  - name: int_order_payments
+    description: One row per order with cash, vouchers, refunds and provider fees.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+
+  - name: int_order_items_enriched
+    description: Items joined to valid orders, SCD2 seller version and allocated order costs.
+    columns:
+      - name: order_item_sk
+        data_tests: [unique, not_null]
+      - name: seller_sk
+        description: Seller version valid on the purchase date. Must always resolve.
+        data_tests: [not_null]

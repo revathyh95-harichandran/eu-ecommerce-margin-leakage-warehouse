@@ -1,0 +1,8 @@
+version: 2
+
+snapshots:
+  - name: snap_sellers
+    description: SCD Type 2 history of seller fulfilment tier and commission rate.
+    columns:
+      - name: dbt_scd_id
+        data_tests: [unique, not_null]

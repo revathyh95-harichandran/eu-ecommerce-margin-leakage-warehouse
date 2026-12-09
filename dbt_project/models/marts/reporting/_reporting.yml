@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: rpt_margin_waterfall_monthly
+    description: Monthly waterfall from gross sales to net contribution, with SLA breach rate.
+    columns:
+      - name: month_start_date
+        data_tests: [unique, not_null]
+  - name: rpt_carrier_sla_scorecard
+    description: Carrier scorecard separating carrier-caused from seller-caused breaches.
+    columns:
+      - name: carrier_name
+        data_tests: [unique, not_null]
+  - name: rpt_seller_tier_performance
+    description: Tier-at-order performance and commission misstatement if today's tier were used.
+    columns:
+      - name: fulfillment_tier_at_order
+        data_tests: [unique, not_null]
+  - name: rpt_ops_finance_reconciliation
+    description: Bridge from the Operations GMV figure to Finance net cash, per Berlin month.
+    columns:
+      - name: month_start_date
+        data_tests: [unique, not_null]
+  - name: rpt_data_quality_summary
+    description: Rows held back by the ingestion DLQ and the dbt timeline circuit breaker.

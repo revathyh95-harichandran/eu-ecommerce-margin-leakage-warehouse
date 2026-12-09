@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Bronze layer loaded by dlt (ingestion/pipeline.py). Every column is text,
+      exactly as the marketplace exported it. Rows that broke the Pydantic
+      contract live in quarantine_events instead.
+    database: "{{ 'RAW' if target.type == 'snowflake' else target.database }}"
+    schema: "{{ env_var('RAW_DATASET', 'raw') }}"
+    loaded_at_field: "cast(_ingested_at as timestamp)"
+    freshness:
+      warn_after: {count: 2, period: day}
+    tables:
+      - name: orders
+        description: Order header incl. status, carrier and the delivery timeline. Can contain stale status versions.
+      - name: order_items
+        description: One row per item in an order. Prices are European text ("1.250,50 €").
+      - name: payments
+        description: Charges, vouchers and refunds (negative amounts).
+      - name: reviews
+        description: Customer reviews. Free text may contain personal data.
+      - name: customers
+        description: Customer master with raw PII (names, e-mail, phone, street).
+      - name: sellers
+        description: Seller master. One row per seller *state*; tiers change at quarterly reviews.
+      - name: products
+        description: Product catalogue.
+      - name: geolocation
+        description: Postcode prefixes with coordinates (decimal comma), several rows per postcode.
+      - name: quarantine_events
+        description: Dead-letter queue - rows rejected at ingestion with the reason.

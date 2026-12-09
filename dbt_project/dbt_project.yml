@@ -1,0 +1,53 @@
+# dbt project: EU marketplace margin-leakage warehouse
+# Medallion layers: RAW (dlt, Bronze) -> STAGING (Silver) -> PROD (Gold)
+name: eu_margin_leakage
+version: "1.0.0"
+config-version: 2
+profile: eu_margin_leakage
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Salt for SHA-256 PII hashing. Override in prod via env var DBT_PII_SALT.
+  pii_salt: "{{ env_var('DBT_PII_SALT', 'local-dev-salt-not-secret') }}"
+  # Circuit breaker: max share of orders allowed to fail timeline checks before the build stops.
+  max_timeline_quarantine_rate: 0.02
+  # Incremental fact: re-process this many days to catch late refunds and reviews.
+  incremental_lookback_days: 60
+  # Timezone used for every business date.
+  business_timezone: "Europe/Berlin"
+
+models:
+  eu_margin_leakage:
+    staging:
+      +schema: staging
+      +materialized: view
+      +database: "{{ 'STAGING' if target.type == 'snowflake' else target.database }}"
+    intermediate:
+      +schema: staging
+      +materialized: table
+      +database: "{{ 'STAGING' if target.type == 'snowflake' else target.database }}"
+    marts:
+      +schema: prod
+      +materialized: table
+      +database: "{{ 'PROD' if target.type == 'snowflake' else target.database }}"
+
+seeds:
+  eu_margin_leakage:
+    +schema: staging
+    +database: "{{ 'STAGING' if target.type == 'snowflake' else target.database }}"
+
+snapshots:
+  eu_margin_leakage:
+    +database: "{{ 'STAGING' if target.type == 'snowflake' else target.database }}"
+
+data_tests:
+  eu_margin_leakage:
+    +severity: error

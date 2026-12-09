@@ -1,0 +1,13 @@
+version: 2
+
+seeds:
+  - name: carrier_rate_card
+    description: Contracted last-mile rate card per carrier (EUR).
+    columns:
+      - name: carrier_name
+        data_tests: [unique, not_null]
+  - name: payment_fee_rates
+    description: Payment provider fee per payment method.
+    columns:
+      - name: payment_type
+        data_tests: [unique, not_null]
