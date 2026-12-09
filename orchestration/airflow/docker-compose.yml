@@ -1,0 +1,23 @@
+# Local Airflow (standalone mode: webserver + scheduler + SQLite in one container).
+# Usage (from the repo root):
+#   docker compose -f orchestration/airflow/docker-compose.yml up --build
+#   UI: http://localhost:8080  (admin password is printed in the container log)
+services:
+  airflow:
+    build:
+      context: ../..
+      dockerfile: orchestration/airflow/Dockerfile
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/project/orchestration/dags
+      PROJECT_DIR: /opt/project
+      DBT_TARGET: dev
+      DESTINATION: duckdb
+      DUCKDB_PATH: /opt/project/data/warehouse.duckdb
+      POWERBI_DRY_RUN: "true"
+      DBT_PII_SALT: ${DBT_PII_SALT:-local-dev-salt-not-secret}
+    volumes:
+      - ../..:/opt/project

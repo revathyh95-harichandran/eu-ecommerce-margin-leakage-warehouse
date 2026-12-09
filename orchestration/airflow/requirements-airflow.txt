@@ -1,0 +1,8 @@
+# Only what the DAG tasks need inside the Airflow container.
+dlt[duckdb,snowflake]~=1.33
+dbt-core~=1.11.0
+dbt-duckdb~=1.11.0
+dbt-snowflake>=1.11,<1.13
+pydantic>=2.7
+faker>=30
+httpx>=0.27

@@ -1,0 +1,81 @@
+# CI: lint, security scan, unit tests, then the full pipeline on DuckDB.
+# Runs on every push and pull request. Costs EUR 0 (no cloud warehouse needed).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: lint + security + unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: SQL lint (sqlfluff, dbt templater on a throwaway DuckDB file)
+        env:
+          DUCKDB_PATH: /tmp/lint/warehouse.duckdb
+        run: |
+          mkdir -p /tmp/lint
+          cp dbt_project/profiles.yml.example dbt_project/profiles.yml
+          sqlfluff lint dbt_project/models dbt_project/tests dbt_project/snapshots
+      - name: Security scan (bandit)
+        run: bandit -r ingestion orchestration reports -x ingestion/tests,orchestration/tests
+      - name: Unit + idempotency tests (pytest)
+        run: pytest -q
+
+  pipeline:
+    name: end-to-end build on DuckDB
+    needs: quality
+    runs-on: ubuntu-latest
+    env:
+      DBT_PII_SALT: ${{ secrets.DBT_PII_SALT || 'ci-salt-not-secret' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Prepare dbt profile
+        run: cp dbt_project/profiles.yml.example dbt_project/profiles.yml
+      - name: Backfill + snapshots + dbt build (tests act as circuit breaker)
+        run: python orchestration/run_pipeline.py
+      - name: Re-run build (incremental idempotency)
+        working-directory: dbt_project
+        run: dbt build --profiles-dir . --exclude resource_type:snapshot
+      - name: Upload dbt artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-artifacts
+          path: |
+            dbt_project/target/run_results.json
+            dbt_project/target/manifest.json
+            logs/pipeline_health.json
+
+  terraform:
+    name: terraform fmt + validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate

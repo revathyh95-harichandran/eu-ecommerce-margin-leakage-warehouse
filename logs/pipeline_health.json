@@ -1,0 +1,55 @@
+{
+  "ingestion": {
+    "run_date": "2026-07-01",
+    "destination": "duckdb",
+    "tables": {
+      "orders": {
+        "read": 12097,
+        "loaded": 11918,
+        "quarantined": 179
+      },
+      "order_items": {
+        "read": 16280,
+        "loaded": 16100,
+        "quarantined": 180
+      },
+      "payments": {
+        "read": 13516,
+        "loaded": 13437,
+        "quarantined": 79
+      },
+      "reviews": {
+        "read": 9560,
+        "loaded": 9505,
+        "quarantined": 55
+      },
+      "customers": {
+        "read": 30000,
+        "loaded": 30000,
+        "quarantined": 0
+      },
+      "sellers": {
+        "read": 400,
+        "loaded": 400,
+        "quarantined": 0
+      },
+      "products": {
+        "read": 3000,
+        "loaded": 3000,
+        "quarantined": 0
+      },
+      "geolocation": {
+        "read": 1921,
+        "loaded": 1921,
+        "quarantined": 0
+      }
+    },
+    "rows_loaded": 86281,
+    "rows_quarantined": 493,
+    "finished_at": "2026-12-09T21:23:45+00:00"
+  },
+  "dbt_build": {
+    "status": "success",
+    "finished_at": "2026-12-09T21:24:02+00:00"
+  }
+}
