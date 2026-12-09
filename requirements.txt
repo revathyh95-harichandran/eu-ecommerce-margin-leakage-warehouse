@@ -1,0 +1,17 @@
+# Runtime + dev dependencies (Python 3.11). Pinned to tested minor versions.
+dlt[duckdb,snowflake]~=1.33
+duckdb>=1.1
+dbt-core~=1.11.0
+dbt-duckdb~=1.11.0
+dbt-snowflake>=1.11,<1.13
+pydantic~=2.14
+httpx~=0.29
+faker>=30
+pandas>=2.2
+numpy>=2.0
+python-pptx~=1.0
+matplotlib~=3.11
+seaborn~=0.13
+sqlfluff~=4.6
+bandit~=1.9
+pytest~=9.2

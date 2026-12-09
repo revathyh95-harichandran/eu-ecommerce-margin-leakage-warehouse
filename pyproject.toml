@@ -1,0 +1,12 @@
+[project]
+name = "eu-ecommerce-margin-leakage-warehouse"
+version = "1.0.0"
+description = "EU marketplace margin-leakage warehouse: dlt + dbt + DuckDB/Snowflake + Power BI"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["ingestion/tests", "orchestration/tests"]
+addopts = "-ra"
+
+[tool.bandit]
+exclude_dirs = [".venv", "ingestion/tests", "orchestration/tests"]

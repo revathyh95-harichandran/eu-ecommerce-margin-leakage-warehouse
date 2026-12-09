@@ -1,0 +1,25 @@
+[sqlfluff]
+dialect = duckdb
+templater = dbt
+max_line_length = 130
+# Rules disabled on purpose: implicit column aliases inside CTEs are fine for readability,
+# and keyword-like identifiers (e.g. "rows") come from the business vocabulary.
+exclude_rules = ST06, RF04, AM04, ST05, LT05, ST09, AL09, AM06
+large_file_skip_byte_limit = 60000
+
+[sqlfluff:templater:dbt]
+project_dir = dbt_project
+profiles_dir = dbt_project
+target = dev
+
+[sqlfluff:indentation]
+tab_space_size = 4
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower

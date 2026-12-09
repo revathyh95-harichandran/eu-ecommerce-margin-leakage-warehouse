@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------
+# Secrets (never commit credentials)
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+profiles.yml
+!profiles.yml.example
+
+# ---------------------------------------------------------------
+# Local databases and data files (keep the repo under 5 MB)
+# ---------------------------------------------------------------
+*.duckdb*
+data/raw/*
+data/staging/*
+*.csv
+*.parquet
+
+# ---------------------------------------------------------------
+# Python environments and caches
+# ---------------------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# ---------------------------------------------------------------
+# Build artefacts
+# ---------------------------------------------------------------
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# ---------------------------------------------------------------
+# Logs (pipeline_health.json stays trackable)
+# ---------------------------------------------------------------
+logs/*.log
+
+# ---------------------------------------------------------------
+# Keep empty-folder placeholders
+# ---------------------------------------------------------------
+!.gitkeep
+
+# ---------------------------------------------------------------
+# Private planning & study notes (never published)
+# ---------------------------------------------------------------
+docs/project_tracker.md
+docs/study_guide.md
+STUDY_GUIDE.md
+INTERVIEW_CHEAT_SHEET.md
+dbt_project/.user.yml
+
+# ---------------------------------------------------------------
+# Generated data (keep the folder, not the files)
+# ---------------------------------------------------------------
+!data/raw/.gitkeep
+!data/staging/.gitkeep
+!dbt_project/seeds/*.csv
+.sqlfluff_cache/
+.dlt_state/
+ingestion/.dlt/secrets.toml
+~/.dlt/
+infra/terraform.tfvars
+
+# Power BI local artefacts
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
