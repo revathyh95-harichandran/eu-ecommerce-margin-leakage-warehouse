@@ -3,6 +3,15 @@ model Model
 	defaultPowerBIDataSourceVersion: powerBI_V3
 	discourageImplicitMeasures
 	sourceQueryCulture: de-DE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["fct_order_unit_economics","dim_sellers","dim_customers","dim_products","dim_carriers","dim_date","DataSource","LocalParquetFolder","SnowflakeServer","SnowflakeWarehouse","GoldTable"]
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table _Measures
 ref table 'Waterfall Step'
@@ -15,3 +24,6 @@ ref table dim_date
 
 ref role 'Country Manager DE'
 ref role 'Country Manager Dynamic'
+
+ref cultureInfo de-DE
+

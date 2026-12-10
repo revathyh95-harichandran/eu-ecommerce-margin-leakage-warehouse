@@ -1,64 +1,104 @@
 /// SCD Type 2 seller dimension: one row per tier/commission version.
 table dim_sellers
+	lineageTag: c316c0b6-85bc-49a7-b209-ca2a3138a574
 
 	column seller_sk
 		dataType: string
+		lineageTag: 85b12383-05be-4e68-af8d-56d1bb46e568
 		summarizeBy: none
 		sourceColumn: SELLER_SK
 
 	column seller_id
 		dataType: string
+		lineageTag: fd1118ed-1fe9-4338-9ec6-5f3747714810
 		summarizeBy: none
 		sourceColumn: SELLER_ID
 
 	column seller_name
 		dataType: string
+		lineageTag: 944e6318-6172-4168-8401-cca46e66d341
 		summarizeBy: none
 		sourceColumn: SELLER_NAME
 
 	column seller_city
 		dataType: string
+		lineageTag: 04f0a895-3f34-41be-a438-a7794ae0c696
 		summarizeBy: none
 		sourceColumn: SELLER_CITY
 
 	column seller_country
 		dataType: string
+		lineageTag: bac3e013-dff5-469c-9f6a-402876392ce1
 		summarizeBy: none
 		sourceColumn: SELLER_COUNTRY
 
 	column fulfillment_tier
 		dataType: string
+		lineageTag: 8212755c-c67c-4846-9640-6bef68b9995c
 		summarizeBy: none
 		sourceColumn: FULFILLMENT_TIER
 
 	column commission_rate
 		dataType: double
 		formatString: 0.0%
+		lineageTag: 76827624-a928-4ef4-ac37-bb009aa4d57e
 		summarizeBy: sum
 		sourceColumn: COMMISSION_RATE
 
 	column valid_from
 		dataType: dateTime
+		lineageTag: ceb252e7-4de0-4142-bda1-ff8ed2e16e22
 		summarizeBy: none
 		sourceColumn: VALID_FROM
 
 	column valid_to
 		dataType: dateTime
+		lineageTag: cba894a0-1d72-4c2f-8015-8be9d88bf7c1
 		summarizeBy: none
 		sourceColumn: VALID_TO
 
 	column is_current
 		dataType: boolean
+		lineageTag: b7d88d42-31e7-4916-842e-bf0382682297
 		summarizeBy: none
 		sourceColumn: IS_CURRENT
 
 	column version_number
 		dataType: int64
 		formatString: 0
+		lineageTag: fd4bbf33-5343-44b2-80e7-bf97287ae85b
 		summarizeBy: none
 		sourceColumn: VERSION_NUMBER
 
+	column SELLER_EMAIL_HASH
+		dataType: string
+		lineageTag: 1461ce09-f97e-448c-822f-eb82e9c28491
+		summarizeBy: none
+		sourceColumn: SELLER_EMAIL_HASH
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLER_ONBOARDED_DATE
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2536ace3-3781-4215-9ed7-7bb16ae8030e
+		summarizeBy: none
+		sourceColumn: SELLER_ONBOARDED_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RECORDED_AT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7a7482eb-3b5e-4e7e-905e-966009a5c4c6
+		summarizeBy: none
+		sourceColumn: RECORDED_AT
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_sellers = m
 		mode: import
-		source =
-				GoldTable("dim_sellers")
+		source = GoldTable("dim_sellers")
+

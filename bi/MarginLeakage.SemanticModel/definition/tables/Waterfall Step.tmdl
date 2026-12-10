@@ -1,14 +1,17 @@
 /// Disconnected axis for the financial waterfall visual (Commission -> Net contribution).
 table 'Waterfall Step'
+	lineageTag: a5272265-e534-4a7d-ab74-6616839e7e09
 
 	column Step
 		dataType: string
+		lineageTag: 454ac1d4-e097-4029-9c4c-6f510553c0d4
 		summarizeBy: none
 		sourceColumn: [Step]
 		sortByColumn: 'Sort Order'
 
 	column 'Sort Order'
 		dataType: int64
+		lineageTag: 48c978c1-a825-4b1a-99f7-3ca5f4976ee3
 		summarizeBy: none
 		sourceColumn: [Sort Order]
 
@@ -22,3 +25,4 @@ table 'Waterfall Step'
 						{ "Payment fees", 4 }, { "Other refunds", 5 }, { "SLA refunds", 6 }
 					}
 				)
+

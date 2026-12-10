@@ -30,7 +30,7 @@ yesterday's verified numbers on the dashboard.
 | `Margin Leakage pp` | before-refund margin minus net margin | Size of the leak in percentage points |
 | `Last_Mile_SLA_Breach_Rate` | breached delivered orders / delivered orders | Operations KPI tied to the leak |
 | `Carrier Caused Breach Rate` | breaches where the seller shipped on time | Fair carrier scorecard |
-| `Late Dispatch Rate` | orders shipped after the seller's handover deadline | Seller tier performance |
+| `Late Dispatch Rate` | non-cancelled orders shipped after the seller's handover deadline | Seller tier performance |
 | `Waterfall Amount` | `SWITCH` over the disconnected `Waterfall Step` table | Drives the financial waterfall visual |
 
 ## Two data sources, one model

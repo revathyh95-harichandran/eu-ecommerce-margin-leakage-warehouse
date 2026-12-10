@@ -1,32 +1,66 @@
 /// Customer dimension. Hashed identifiers are deliberately not imported (data minimisation).
 table dim_customers
+	lineageTag: bea4e76c-88e6-4299-a341-d038f7b88e18
 
 	column customer_id
 		dataType: string
+		lineageTag: 3f54086f-24ff-4340-b5a3-aa13b32ea162
 		summarizeBy: none
 		sourceColumn: CUSTOMER_ID
 
 	column customer_zip_code_prefix
 		dataType: string
+		lineageTag: 04f44729-f0d8-46e7-9f6e-cf545d1f87eb
 		summarizeBy: none
 		sourceColumn: CUSTOMER_ZIP_CODE_PREFIX
 
 	column customer_city
 		dataType: string
+		lineageTag: 570ab226-557f-4e46-a837-6e19da9809fc
 		summarizeBy: none
 		sourceColumn: CUSTOMER_CITY
 
 	column customer_country
 		dataType: string
+		lineageTag: 77468ecf-1ef8-455f-a0e4-2eeb12f0278d
 		summarizeBy: none
 		sourceColumn: CUSTOMER_COUNTRY
 
 	column customer_created_date
 		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 13c188f9-4b0a-4095-b23a-7247c2c0c2e5
 		summarizeBy: none
 		sourceColumn: CUSTOMER_CREATED_DATE
 
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CUSTOMER_PERSON_KEY
+		dataType: string
+		lineageTag: 4157f0b3-074b-4f74-a988-a0aa26a5ed98
+		summarizeBy: none
+		sourceColumn: CUSTOMER_PERSON_KEY
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_EMAIL_HASH
+		dataType: string
+		lineageTag: 53cbf144-c412-41bd-8e3f-618b2a1dd146
+		summarizeBy: none
+		sourceColumn: CUSTOMER_EMAIL_HASH
+
+		annotation SummarizationSetBy = Automatic
+
+	column HAS_VALID_EMAIL
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 09357ce8-f7a9-48bf-a9e9-41e47696f823
+		summarizeBy: none
+		sourceColumn: HAS_VALID_EMAIL
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_customers = m
 		mode: import
-		source =
-				GoldTable("dim_customers")
+		source = GoldTable("dim_customers")
+

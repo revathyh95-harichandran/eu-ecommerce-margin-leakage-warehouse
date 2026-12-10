@@ -17,3 +17,4 @@ relationship fct_to_carriers
 relationship fct_to_date
 	fromColumn: fct_order_unit_economics.purchase_date
 	toColumn: dim_date.date_day
+

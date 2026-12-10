@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MarginLeakage"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0b09230e-e5ea-487a-9501-3fdd798da90e"
+  }
+}

@@ -1,36 +1,48 @@
 /// Last-mile carrier rate card.
 table dim_carriers
+	lineageTag: 77b7bcc5-cf73-475d-bf2d-6b78d5407566
 
 	column carrier_name
 		dataType: string
+		lineageTag: df41b648-57a0-4a82-800b-493e329fe5b0
 		summarizeBy: none
 		sourceColumn: CARRIER_NAME
 
 	column base_cost_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
-		summarizeBy: sum
+		lineageTag: 3606c5cd-7524-430f-801c-18f7a40e671a
+		summarizeBy: none
 		sourceColumn: BASE_COST_EUR
 
+		annotation SummarizationSetBy = Automatic
+
 	column per_kg_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
-		summarizeBy: sum
+		lineageTag: 617986e8-5092-40c6-a40d-bf3c7ed438ec
+		summarizeBy: none
 		sourceColumn: PER_KG_EUR
 
+		annotation SummarizationSetBy = Automatic
+
 	column cross_border_surcharge_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
-		summarizeBy: sum
+		lineageTag: 5daf1cb9-72ad-4f2c-8851-eeafce68a873
+		summarizeBy: none
 		sourceColumn: CROSS_BORDER_SURCHARGE_EUR
+
+		annotation SummarizationSetBy = Automatic
 
 	column contracted_sla_days
 		dataType: int64
 		formatString: 0
+		lineageTag: ab93902f-21a6-4344-b9df-7984d6228931
 		summarizeBy: none
 		sourceColumn: CONTRACTED_SLA_DAYS
 
 	partition dim_carriers = m
 		mode: import
-		source =
-				GoldTable("dim_carriers")
+		source = GoldTable("dim_carriers")
+

@@ -1,176 +1,265 @@
 /// Gold fact. Grain: one row per order item. Import mode, refreshed only after dbt tests pass.
 table fct_order_unit_economics
+	lineageTag: 8637a807-7529-4195-b365-867b537c0fc3
 
 	column order_item_sk
 		dataType: string
+		lineageTag: f6234a6c-9e15-4221-8c2a-28b1338ba942
 		summarizeBy: none
 		sourceColumn: ORDER_ITEM_SK
 
 	column order_id
 		dataType: string
+		lineageTag: 8a570793-ea47-4645-a34a-5789bca9abce
 		summarizeBy: none
 		sourceColumn: ORDER_ID
 
 	column customer_id
 		dataType: string
+		lineageTag: b899d118-92c3-4d39-bd8e-488ae2f6df98
 		summarizeBy: none
 		sourceColumn: CUSTOMER_ID
 
 	column product_id
 		dataType: string
+		lineageTag: e745dc3d-0a57-46e9-a80a-ab1680751aa8
 		summarizeBy: none
 		sourceColumn: PRODUCT_ID
 
 	column seller_sk
 		dataType: string
+		lineageTag: e160ed9a-9cab-4c72-ae71-1ddbe835a3c7
 		summarizeBy: none
 		sourceColumn: SELLER_SK
 
 	column carrier_name
 		dataType: string
+		lineageTag: e44dd245-0c00-4ce6-938b-344c5d082fcc
 		summarizeBy: none
 		sourceColumn: CARRIER_NAME
 
 	column purchase_date
 		dataType: dateTime
+		formatString: Long Date
+		lineageTag: af5aeeb8-e5b8-4b84-8804-eaed01449212
 		summarizeBy: none
 		sourceColumn: PURCHASE_DATE
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column delivered_customer_at
 		dataType: dateTime
+		lineageTag: 1d0cd440-d12f-443e-a31c-6ccf390df0a9
 		summarizeBy: none
 		sourceColumn: DELIVERED_CUSTOMER_AT
 
 	column estimated_delivery_date
 		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 00e63b55-1335-4e8a-ba35-139632295b7f
 		summarizeBy: none
 		sourceColumn: ESTIMATED_DELIVERY_DATE
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column order_status
 		dataType: string
+		lineageTag: ad5fe9d7-54a2-43d6-8d06-978fd9732c03
 		summarizeBy: none
 		sourceColumn: ORDER_STATUS
 
 	column customer_country
 		dataType: string
+		lineageTag: b8ebeab0-3ce7-43b8-82e8-11ccfdd26100
 		summarizeBy: none
 		sourceColumn: CUSTOMER_COUNTRY
 
 	column is_cross_border
 		dataType: boolean
+		lineageTag: e01e5fdd-1f14-4a48-8903-d2bb5fd095ae
 		summarizeBy: none
 		sourceColumn: IS_CROSS_BORDER
 
 	column is_cancelled
 		dataType: boolean
+		lineageTag: 64d41b0b-16c5-4af7-b489-629245e2c240
 		summarizeBy: none
 		sourceColumn: IS_CANCELLED
 
 	column fulfillment_tier_at_order
 		dataType: string
+		lineageTag: 02a34e43-24f5-4d50-9eb2-37199cea79c5
 		summarizeBy: none
 		sourceColumn: FULFILLMENT_TIER_AT_ORDER
 
 	column commission_rate_at_order
 		dataType: double
 		formatString: 0.0%
+		lineageTag: aa0a9c84-4bb7-4216-b25d-8217817f20a3
 		summarizeBy: sum
 		sourceColumn: COMMISSION_RATE_AT_ORDER
 
 	column delivery_delay_days
 		dataType: int64
 		formatString: 0
+		lineageTag: a7f2d24c-48cf-4b38-a226-7a92968b3f01
 		summarizeBy: none
 		sourceColumn: DELIVERY_DELAY_DAYS
 
 	column is_sla_breach
 		dataType: boolean
+		lineageTag: b646fc2d-401a-4dd8-a700-addbe3a49948
 		summarizeBy: none
 		sourceColumn: IS_SLA_BREACH
 
 	column is_seller_late_dispatch
 		dataType: boolean
+		lineageTag: c434d5fb-b386-4858-97fb-e6f2077e8a87
 		summarizeBy: none
 		sourceColumn: IS_SELLER_LATE_DISPATCH
 
 	column breach_cause
 		dataType: string
+		lineageTag: c2f7e759-6ff3-42cf-9747-9c8fafbff3e6
 		summarizeBy: none
 		sourceColumn: BREACH_CAUSE
 
 	column review_score
 		dataType: double
 		formatString: 0.0
+		lineageTag: a5dd5b22-87ee-4035-b991-203426c06c24
 		summarizeBy: sum
 		sourceColumn: REVIEW_SCORE
 
 	column gross_sales_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: 450f4228-34db-4729-b247-5a825a47d5a8
 		summarizeBy: sum
 		sourceColumn: GROSS_SALES_EUR
 
 	column gmv_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: 08595d53-b080-4c47-a455-8ca836c8538e
 		summarizeBy: sum
 		sourceColumn: GMV_EUR
 
 	column shipping_fee_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: 7f366993-decc-4736-a1b5-9960c152f2a7
 		summarizeBy: sum
 		sourceColumn: SHIPPING_FEE_EUR
 
 	column cancelled_sales_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: a617d36e-0e86-4fb7-b46b-565c8baeca96
 		summarizeBy: sum
 		sourceColumn: CANCELLED_SALES_EUR
 
 	column commission_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: 56b6cac7-6a76-43b7-a08e-fb30cb77045e
 		summarizeBy: sum
 		sourceColumn: COMMISSION_EUR
 
 	column seller_payout_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: b423d16d-710f-4883-9122-05de905db727
 		summarizeBy: sum
 		sourceColumn: SELLER_PAYOUT_EUR
 
 	column carrier_cost_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: 82d71c12-2661-476e-8c3e-c1437b028e39
 		summarizeBy: sum
 		sourceColumn: CARRIER_COST_EUR
 
 	column payment_fee_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: 93ae0832-3428-4161-b669-f740f6a5db25
 		summarizeBy: sum
 		sourceColumn: PAYMENT_FEE_EUR
 
 	column refund_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: c852219e-ca02-4f06-85e1-5e6791b8586c
 		summarizeBy: sum
 		sourceColumn: REFUND_EUR
 
 	column sla_refund_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: 23095e13-00fc-459e-b7fa-078c09ba8678
 		summarizeBy: sum
 		sourceColumn: SLA_REFUND_EUR
 
 	column net_contribution_eur
-		dataType: decimal
+		dataType: double
 		formatString: #,0.00 €
+		lineageTag: 29560f02-7f38-48c7-9257-2428967c73d1
 		summarizeBy: sum
 		sourceColumn: NET_CONTRIBUTION_EUR
 
+	column ORDER_ITEM_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 00e51823-efc1-4233-af24-b738ce83babe
+		summarizeBy: count
+		sourceColumn: ORDER_ITEM_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLER_ID
+		dataType: string
+		lineageTag: 92f8c1bc-af9f-4ab1-9535-ddaeaeb0b606
+		summarizeBy: none
+		sourceColumn: SELLER_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PURCHASED_AT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 095a5697-48d2-44d2-b6e4-1fc010d903f2
+		summarizeBy: none
+		sourceColumn: PURCHASED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	column SHIPPED_AT
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8fec79e3-5f5e-491a-a2fb-14a5818d25a3
+		summarizeBy: none
+		sourceColumn: SHIPPED_AT
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_CATEGORY_NAME
+		dataType: string
+		lineageTag: 4feed77b-e9c7-492b-962b-28d6620b0704
+		summarizeBy: none
+		sourceColumn: PRODUCT_CATEGORY_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column SELLER_COUNTRY
+		dataType: string
+		lineageTag: a7ae162d-06be-44b3-bf58-9bbc86eafa2a
+		summarizeBy: none
+		sourceColumn: SELLER_COUNTRY
+
+		annotation SummarizationSetBy = Automatic
+
 	partition fct_order_unit_economics = m
 		mode: import
-		source =
-				GoldTable("fct_order_unit_economics")
+		source = GoldTable("fct_order_unit_economics")
+

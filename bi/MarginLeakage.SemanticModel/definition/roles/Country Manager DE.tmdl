@@ -3,3 +3,6 @@ role 'Country Manager DE'
 	modelPermission: read
 
 	tablePermission fct_order_unit_economics = [customer_country] = "DE"
+
+	annotation PBI_Id = 81de571bc6064082a02f4a1650942496
+

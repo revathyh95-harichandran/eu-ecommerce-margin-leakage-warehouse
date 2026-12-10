@@ -1,28 +1,60 @@
 /// Product dimension.
 table dim_products
+	lineageTag: b1a73f23-aae7-45d8-9870-dc369c4ca10c
 
 	column product_id
 		dataType: string
+		lineageTag: c4f6fc68-d595-43dc-ab55-082f59c74c36
 		summarizeBy: none
 		sourceColumn: PRODUCT_ID
 
 	column product_category_name
 		dataType: string
+		lineageTag: 723941f0-04c4-4f3b-b294-d2d79d0a9863
 		summarizeBy: none
 		sourceColumn: PRODUCT_CATEGORY_NAME
 
 	column product_weight_g
 		dataType: int64
 		formatString: 0
+		lineageTag: 977ec420-c114-4da1-bd5d-205ab128c808
 		summarizeBy: none
 		sourceColumn: PRODUCT_WEIGHT_G
 
 	column parcel_size_band
 		dataType: string
+		lineageTag: 22f241bf-62f5-43cc-b6dc-1b8477c48ed2
 		summarizeBy: none
 		sourceColumn: PARCEL_SIZE_BAND
 
+	column PRODUCT_LENGTH_CM
+		dataType: int64
+		formatString: 0
+		lineageTag: 31cdad40-a322-49c7-9ba3-d3e38d1bdcae
+		summarizeBy: none
+		sourceColumn: PRODUCT_LENGTH_CM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_HEIGHT_CM
+		dataType: int64
+		formatString: 0
+		lineageTag: 40be6e74-f68a-4e5d-be14-ba801e463cbe
+		summarizeBy: none
+		sourceColumn: PRODUCT_HEIGHT_CM
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRODUCT_WIDTH_CM
+		dataType: int64
+		formatString: 0
+		lineageTag: 7792503d-fdbd-4f00-8489-7975a6526942
+		summarizeBy: none
+		sourceColumn: PRODUCT_WIDTH_CM
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_products = m
 		mode: import
-		source =
-				GoldTable("dim_products")
+		source = GoldTable("dim_products")
+

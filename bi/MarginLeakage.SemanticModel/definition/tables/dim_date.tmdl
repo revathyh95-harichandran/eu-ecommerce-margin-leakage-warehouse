@@ -1,54 +1,77 @@
 /// Calendar dimension (marked as date table).
 table dim_date
+	lineageTag: 77596253-3206-4e8b-bb44-93f982eaee7a
 	dataCategory: Time
 
 	column date_day
 		dataType: dateTime
 		isKey
 		formatString: dd.mm.yyyy
+		lineageTag: 4e44e69a-f0be-4f31-83c2-2e80f0d6ffd6
 		summarizeBy: none
 		sourceColumn: DATE_DAY
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column year_number
 		dataType: int64
 		formatString: 0
+		lineageTag: 6bb656ba-36e0-44a0-9ad9-64c073374e2f
 		summarizeBy: none
 		sourceColumn: YEAR_NUMBER
 
 	column quarter_number
 		dataType: int64
 		formatString: 0
+		lineageTag: d9a4a663-5720-4694-a131-81fb026670ca
 		summarizeBy: none
 		sourceColumn: QUARTER_NUMBER
 
 	column month_number
 		dataType: int64
 		formatString: 0
+		lineageTag: 04c0e183-36a0-42c1-a3e9-6bef15ab8530
 		summarizeBy: none
 		sourceColumn: MONTH_NUMBER
 
 	column month_start_date
 		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 36bd20ee-17ea-413e-9e04-b545bca3a216
 		summarizeBy: none
 		sourceColumn: MONTH_START_DATE
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column iso_week_number
 		dataType: int64
 		formatString: 0
+		lineageTag: 37e5cb26-4fc0-4c85-b150-4844d6075675
 		summarizeBy: none
 		sourceColumn: ISO_WEEK_NUMBER
 
 	column is_weekend
 		dataType: boolean
+		lineageTag: f33d3290-b6cf-44c3-a5cc-ff54c09a50ee
 		summarizeBy: none
 		sourceColumn: IS_WEEKEND
 
 	column is_peak_season
 		dataType: boolean
+		lineageTag: cd51b845-a5f9-462a-808f-66c0b7d249ca
 		summarizeBy: none
 		sourceColumn: IS_PEAK_SEASON
 
+	column DAY_OF_WEEK_NUMBER
+		dataType: int64
+		formatString: 0
+		lineageTag: 1aced8e8-dfd8-4bc7-a9d2-119bf1392527
+		summarizeBy: none
+		sourceColumn: DAY_OF_WEEK_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_date = m
 		mode: import
-		source =
-				GoldTable("dim_date")
+		source = GoldTable("dim_date")
+

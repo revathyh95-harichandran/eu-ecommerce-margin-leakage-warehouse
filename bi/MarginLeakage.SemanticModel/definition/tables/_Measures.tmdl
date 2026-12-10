@@ -1,101 +1,126 @@
 /// Home table for all DAX measures.
 table _Measures
+	lineageTag: c305d04b-03d9-411d-934a-a9166b359043
 
 	measure 'Gross Sales' = SUM(fct_order_unit_economics[gross_sales_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 64c1064c-1249-4ea6-9e79-baf9a94f1fdb
 
 	measure 'Cancelled Sales' = SUM(fct_order_unit_economics[cancelled_sales_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 3ade06d1-7b9b-4290-9f0b-42a76ce20dee
 
 	measure 'Seller Payouts' = SUM(fct_order_unit_economics[seller_payout_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 2a3da83a-cf9a-4c7d-b59b-13e4eae31a95
 
 	measure 'Commission Revenue' = SUM(fct_order_unit_economics[commission_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 3843a3e4-cf1d-43a3-a8fd-353fb746e4df
 
 	measure 'Shipping Fees' = SUM(fct_order_unit_economics[shipping_fee_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 6b4e6943-eb7c-4365-a094-6a4eca8bbe30
 
 	measure 'Marketplace Net Revenue' = [Commission Revenue] + [Shipping Fees]
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 19ce4898-f608-4069-b233-3ecfe3a3059f
 
 	measure 'Carrier Cost' = SUM(fct_order_unit_economics[carrier_cost_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 338544c1-62cb-4e1d-af7a-5756bd8adb6f
 
 	measure 'Payment Fees' = SUM(fct_order_unit_economics[payment_fee_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 5a403a45-1fd4-4378-ac0a-68dcf32f8cc3
 
 	measure Refunds = SUM(fct_order_unit_economics[refund_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: fb117e8c-cce4-4476-9855-873ea2ed91ca
 
 	measure 'SLA Refunds' = SUM(fct_order_unit_economics[sla_refund_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 12d66cc4-305d-4d31-80d6-270167bd136c
 
 	measure 'Other Refunds' = [Refunds] - [SLA Refunds]
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 8770643a-867c-4a07-8247-647d09e73cd2
 
 	measure 'Net Contribution' = SUM(fct_order_unit_economics[net_contribution_eur])
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: e13d96c9-668c-40a6-a0e5-817b734b2bb0
 
 	measure 'Contribution Before Refunds' = [Net Contribution] + [Refunds]
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: cdf00db9-a6f7-4cda-b294-0558040c02de
 
 	measure Net_Contribution_Margin_Pct = DIVIDE([Net Contribution], [Gross Sales])
 		formatString: 0.0%
 		displayFolder: KPIs
+		lineageTag: 969bbf94-7439-48e3-8bf4-558447fc46b3
 
 	measure Contribution_Margin_Before_Refunds_Pct = DIVIDE([Contribution Before Refunds], [Gross Sales])
 		formatString: 0.0%
 		displayFolder: KPIs
+		lineageTag: a92c528d-29da-44d5-9d89-f9da248043ea
 
 	measure 'Margin Leakage pp' = [Contribution_Margin_Before_Refunds_Pct] - [Net_Contribution_Margin_Pct]
 		formatString: 0.0%
 		displayFolder: KPIs
+		lineageTag: 9ebea557-3068-49f3-9c8c-526d99b04095
 
 	measure Orders = DISTINCTCOUNT(fct_order_unit_economics[order_id])
 		formatString: #,0
 		displayFolder: Delivery
+		lineageTag: 06bb429f-b86e-4400-8b2a-7235352b3040
 
 	measure 'Delivered Orders' = CALCULATE(DISTINCTCOUNT(fct_order_unit_economics[order_id]), NOT ISBLANK(fct_order_unit_economics[delivered_customer_at]))
 		formatString: #,0
 		displayFolder: Delivery
+		lineageTag: e3d1a573-ff5e-4682-993e-df5b185e33f0
 
 	measure 'SLA Breached Orders' = CALCULATE(DISTINCTCOUNT(fct_order_unit_economics[order_id]), fct_order_unit_economics[is_sla_breach] = TRUE())
 		formatString: #,0
 		displayFolder: Delivery
+		lineageTag: 209ee673-3e28-49f0-8471-a26c0d579b53
 
 	measure Last_Mile_SLA_Breach_Rate = DIVIDE([SLA Breached Orders], [Delivered Orders])
 		formatString: 0.0%
 		displayFolder: Delivery
+		lineageTag: 497ec5ed-d2b6-41aa-a8fd-319e02255e10
 
 	measure 'Carrier Caused Breach Rate' = DIVIDE(CALCULATE(DISTINCTCOUNT(fct_order_unit_economics[order_id]), fct_order_unit_economics[breach_cause] = "carrier_transit_delay"), [Delivered Orders])
 		formatString: 0.0%
 		displayFolder: Delivery
+		lineageTag: 2b702959-258b-4b9c-bf2d-0dbb43c834bb
 
-	measure 'Late Dispatch Rate' = DIVIDE(CALCULATE(DISTINCTCOUNT(fct_order_unit_economics[order_id]), fct_order_unit_economics[is_seller_late_dispatch] = TRUE()), [Orders])
+	measure 'Late Dispatch Rate' = DIVIDE(CALCULATE(DISTINCTCOUNT(fct_order_unit_economics[order_id]), fct_order_unit_economics[is_seller_late_dispatch] = TRUE(), fct_order_unit_economics[is_cancelled] = FALSE()), CALCULATE([Orders], fct_order_unit_economics[is_cancelled] = FALSE()))
 		formatString: 0.0%
 		displayFolder: Delivery
+		lineageTag: 71339960-5861-4369-88f6-05b1275dc495
 
 	measure 'SLA Refund per Delivered Order' = DIVIDE([SLA Refunds], [Delivered Orders])
 		formatString: #,0.00 €
 		displayFolder: Delivery
+		lineageTag: 6b272b74-f193-40c1-af21-dda795a3636a
 
 	measure 'Average Review Score' = AVERAGE(fct_order_unit_economics[review_score])
 		formatString: 0.00
 		displayFolder: Delivery
+		lineageTag: 36c52679-2e74-4672-ad25-55664e0e110a
 
 	measure 'Waterfall Amount' =
 			VAR step = SELECTEDVALUE('Waterfall Step'[Step])
@@ -111,13 +136,16 @@ table _Measures
 			    )
 		formatString: #,0 €
 		displayFolder: Waterfall
+		lineageTag: 9f3f0baf-25b9-402d-8886-04da54184c6c
 
 	column placeholder
 		dataType: string
 		isHidden
+		lineageTag: 028bd802-e73d-4684-a3fa-7223c32341b6
 		summarizeBy: none
 		sourceColumn: [placeholder]
 
 	partition _Measures = calculated
 		mode: import
 		source = ROW("placeholder", BLANK())
+
