@@ -6,10 +6,10 @@ measure and security role is a plain-text file under version control instead of 
 ```
 bi/
 ├── MarginLeakage.pbip                      # open this in Power BI Desktop
-├── MarginLeakage.Report/                   # report shell (one "Margin Overview" page)
+├── MarginLeakage.Report/                   # two report pages (Margin Overview, Delivery & Sellers)
 └── MarginLeakage.SemanticModel/definition/
     ├── model.tmdl                          # culture de-DE, implicit measures disabled
-    ├── expressions.tmdl                    # parameters: SnowflakeServer, SnowflakeWarehouse
+    ├── expressions.tmdl                    # DataSource switch, folder/Snowflake parameters, GoldTable() loader
     ├── relationships.tmdl                  # star schema: fact -> 5 dimensions (many-to-one)
     ├── tables/*.tmdl                       # Gold tables (Import mode) + _Measures + Waterfall Step
     └── roles/*.tmdl                        # row-level security
@@ -33,16 +33,39 @@ yesterday's verified numbers on the dashboard.
 | `Late Dispatch Rate` | orders shipped after the seller's handover deadline | Seller tier performance |
 | `Waterfall Amount` | `SWITCH` over the disconnected `Waterfall Step` table | Drives the financial waterfall visual |
 
-## Building the report page (offline, about 20 minutes)
+## Two data sources, one model
 
-1. Open `MarginLeakage.pbip`, set the two parameters (Transform data → Edit parameters) and sign in with a
-   key-pair or OAuth user that holds `BI_READER_ROLE`.
-2. **Waterfall visual:** Category = `Waterfall Step[Step]` (sorted by `Sort Order`), Y = `[Waterfall Amount]`.
-3. **KPI cards:** `Net_Contribution_Margin_Pct`, `Last_Mile_SLA_Breach_Rate`, `SLA Refunds`, `Gross Sales`.
-4. **Line chart:** `dim_date[month_start_date]` × `Net_Contribution_Margin_Pct` and
-   `Contribution_Margin_Before_Refunds_Pct`.
-5. **Bar chart:** `dim_carriers[carrier_name]` × `Last_Mile_SLA_Breach_Rate`.
-6. **Matrix:** `fct_order_unit_economics[fulfillment_tier_at_order]` × `Late Dispatch Rate`, `Net_Contribution_Margin_Pct`.
+| `DataSource` parameter | Reads from | When |
+|---|---|---|
+| `Local Parquet` (default) | `data/bi/*.parquet`, written by `dbt run-operation export_gold_for_bi` after `dbt build` passed | Laptop / portfolio demo, EUR 0 |
+| `Snowflake` | `PROD.PROD.*` in eu-central-1 with `BI_READER_ROLE` | Production |
+
+Every table calls the same M function, `GoldTable("<table>")`, so switching sources is one parameter change.
+Everyday example: the same coffee machine with two water tanks - flip the lever, the coffee is identical.
+
+## Opening the report locally
+
+1. Run the pipeline once: `python orchestration/run_pipeline.py` (it ends by writing `data/bi/*.parquet`).
+2. Open `MarginLeakage.pbip` in Power BI Desktop.
+3. *Transform data -> Edit parameters*: set `LocalParquetFolder` to the full path of your `data/bi` folder.
+4. *Refresh*.
+
+## Report pages
+
+**Margin Overview** - "Where does the margin leak?"
+- KPI cards: Gross sales, margin before refunds, net contribution margin, SLA refunds, SLA breach rate.
+- Waterfall: `Waterfall Step[Step]` x `[Waterfall Amount]` - from marketplace revenue to net contribution.
+- Line chart: monthly margin before vs after refunds (`dim_date[month_start_date]`).
+
+**Delivery & Sellers** - "Who causes the late parcels?"
+- KPI cards: delivered orders, SLA breach rate, carrier-caused breach rate, late dispatch rate, SLA refund per order.
+- Bar charts: breach rate by carrier, late parcels by root cause.
+- Column chart + matrix: seller tier *at the order date* (SCD Type 2) x late dispatch, breach rate, margin, review score.
+
+Both pages carry a customer-country slicer, which also respects the row-level security roles below.
+
+![Margin Overview page](../docs/images/powerbi_margin_overview.png)
+![Delivery & Sellers page](../docs/images/powerbi_delivery_sellers.png)
 
 The same visuals are pre-rendered as PNGs in [`docs/images/`](../docs/images) for readers without Power BI.
 

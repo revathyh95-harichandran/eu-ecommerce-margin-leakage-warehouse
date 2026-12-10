@@ -1,5 +1,32 @@
+/// Where the Gold tables come from: "Local Parquet" (DuckDB export, EUR 0) or "Snowflake" (production, PROD database).
+expression DataSource = "Local Parquet" meta [IsParameterQuery = true, List = {"Local Parquet", "Snowflake"}, DefaultValue = "Local Parquet", Type = "Text", IsParameterQueryRequired = true]
+
+/// Full path of the data/bi folder written by `dbt run-operation export_gold_for_bi`.
+expression LocalParquetFolder = "C:\path\to\eu-ecommerce-margin-leakage-warehouse\data\bi" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
 /// Snowflake account host, e.g. <org>-<account>.snowflakecomputing.com (AWS eu-central-1).
 expression SnowflakeServer = "your-account.eu-central-1.snowflakecomputing.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
 
 /// Warehouse used for the import refresh (XSMALL, auto-suspend 60 s).
 expression SnowflakeWarehouse = "BI_WH" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+
+/// Loads one Gold table from the source picked in DataSource. Column names are
+/// upper-cased so both sources match the model's sourceColumn names.
+expression GoldTable =
+		let
+		    GoldTable = (tableName as text) as table =>
+		        if DataSource = "Snowflake" then
+		            let
+		                Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
+		                Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
+		                ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data]
+		            in
+		                ProdSchema{[Name = Text.Upper(tableName), Kind = "Table"]}[Data]
+		        else
+		            let
+		                Parquet = Parquet.Document(File.Contents(LocalParquetFolder & "\" & Text.Lower(tableName) & ".parquet")),
+		                UpperNames = Table.TransformColumnNames(Parquet, Text.Upper)
+		            in
+		                UpperNames
+		in
+		    GoldTable

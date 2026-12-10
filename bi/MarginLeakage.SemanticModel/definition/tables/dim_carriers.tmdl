@@ -33,10 +33,4 @@ table dim_carriers
 	partition dim_carriers = m
 		mode: import
 		source =
-				let
-				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
-				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
-				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
-				    Data = ProdSchema{[Name = "DIM_CARRIERS", Kind = "Table"]}[Data]
-				in
-				    Data
+				GoldTable("dim_carriers")

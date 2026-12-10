@@ -2,7 +2,7 @@
 Airflow DAG: daily EU marketplace margin pipeline.
 
     generate_extract -> dlt_ingest -> dbt_snapshot -> dbt_build (circuit breaker)
-        -> write_health_telemetry -> trigger_powerbi_import_refresh
+        -> export_bi_extract -> trigger_powerbi_import_refresh -> write_health_telemetry
 
 dbt_build runs models *and* tests in one step. If any error-severity test fails
 (e.g. too many impossible delivery timelines), the task fails and the Power BI
@@ -77,6 +77,17 @@ def eu_margin_leakage_daily():
         ),
     )
 
+    # 5. Local only: write the tested Gold tables to data/bi/*.parquet for
+    #    Power BI Desktop. On Snowflake the macro logs "nothing to export".
+    export_bi_extract = BashOperator(
+        task_id="export_bi_extract",
+        bash_command=(
+            f"mkdir -p {PROJECT_DIR}/data/bi && cd {DBT_DIR} && "
+            f"dbt run-operation export_gold_for_bi --target {DBT_TARGET} --profiles-dir . "
+            "--args '{export_dir: ../data/bi}'"
+        ),
+    )
+
     @task(trigger_rule=TriggerRule.ALL_DONE)
     def write_health_telemetry(**context) -> dict:
         """Record the outcome of every upstream task, success or failure."""
@@ -118,8 +129,8 @@ def eu_margin_leakage_daily():
     refresh = trigger_powerbi_import_refresh()
 
     generate_extract >> dlt_ingest >> dbt_snapshot >> dbt_build
-    dbt_build >> refresh
-    [dbt_build, refresh] >> telemetry
+    dbt_build >> export_bi_extract >> refresh
+    [dbt_build, export_bi_extract, refresh] >> telemetry
 
 
 eu_margin_leakage_daily()

@@ -173,10 +173,4 @@ table fct_order_unit_economics
 	partition fct_order_unit_economics = m
 		mode: import
 		source =
-				let
-				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
-				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
-				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
-				    Data = ProdSchema{[Name = "FCT_ORDER_UNIT_ECONOMICS", Kind = "Table"]}[Data]
-				in
-				    Data
+				GoldTable("fct_order_unit_economics")

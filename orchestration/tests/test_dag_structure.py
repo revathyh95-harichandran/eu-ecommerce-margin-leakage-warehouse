@@ -12,7 +12,7 @@ def test_dag_file_parses():
 
 def test_powerbi_refresh_runs_only_after_dbt_build():
     source = DAG_FILE.read_text(encoding="utf-8")
-    assert "dbt_build >> refresh" in source
+    assert "dbt_build >> export_bi_extract >> refresh" in source
     assert "generate_extract >> dlt_ingest >> dbt_snapshot >> dbt_build" in source
 
 

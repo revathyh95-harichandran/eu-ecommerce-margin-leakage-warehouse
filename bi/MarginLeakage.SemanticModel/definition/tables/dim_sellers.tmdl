@@ -61,10 +61,4 @@ table dim_sellers
 	partition dim_sellers = m
 		mode: import
 		source =
-				let
-				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
-				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
-				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
-				    Data = ProdSchema{[Name = "DIM_SELLERS", Kind = "Table"]}[Data]
-				in
-				    Data
+				GoldTable("dim_sellers")

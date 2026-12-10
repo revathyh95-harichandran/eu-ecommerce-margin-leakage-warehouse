@@ -19,5 +19,9 @@ services:
       DUCKDB_PATH: /opt/project/data/warehouse.duckdb
       POWERBI_DRY_RUN: "true"
       DBT_PII_SALT: ${DBT_PII_SALT:-local-dev-salt-not-secret}
+      # Keep the container's dbt build files apart from the ones made on the
+      # host, so a Windows parse cache never confuses the Linux run.
+      DBT_TARGET_PATH: /tmp/dbt_target
+      DBT_LOG_PATH: /tmp/dbt_logs
     volumes:
       - ../..:/opt/project

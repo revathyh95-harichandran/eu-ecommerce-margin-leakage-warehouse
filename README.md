@@ -87,9 +87,9 @@ flowchart LR
 | Warehouse | DuckDB file `data/warehouse.duckdb` | Snowflake on AWS **eu-central-1 (Frankfurt)**, XSMALL, auto-suspend 60 s |
 | Ingestion | dlt → DuckDB | dlt → Snowflake `RAW` |
 | Transform | dbt `--target dev` | dbt `--target prod` (`STAGING`, `PROD` databases) |
-| Orchestration | `orchestration/run_pipeline.py` | Airflow DAG in Docker |
+| Orchestration | `orchestration/run_pipeline.py`, or the Airflow DAG in Docker | Airflow DAG |
 | Infra as code | — | Terraform (databases, warehouses, RBAC, resource monitor) + masking SQL |
-| BI | Rendered PNG charts | Power BI `.pbip` / TMDL, Import mode, RLS |
+| BI | Power BI Desktop on a Parquet export of Gold (`data/bi/`) | Power BI `.pbip` / TMDL on Snowflake, Import mode, RLS |
 | CI | GitHub Actions on DuckDB | — |
 
 ## Star schema
@@ -215,6 +215,14 @@ reports/              chart builder, executive deck builder, executive_briefing.
 docs/                 data dictionary, impact write-up, ADRs, images/
 .github/workflows/    CI: lint, security, tests, end-to-end build, terraform validate
 ```
+
+## Power BI dashboard
+
+Two report pages built on the TMDL semantic model (`bi/`). Locally they read a Parquet export of the
+tested Gold tables; in production the same model reads Snowflake. One parameter switches between the two.
+
+![Power BI - Margin Overview](docs/images/powerbi_margin_overview.png)
+![Power BI - Delivery & Sellers](docs/images/powerbi_delivery_sellers.png)
 
 ## Results at a glance
 

@@ -51,10 +51,4 @@ table dim_date
 	partition dim_date = m
 		mode: import
 		source =
-				let
-				    Source = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, [Role = "BI_READER_ROLE"]),
-				    Prod = Source{[Name = "PROD", Kind = "Database"]}[Data],
-				    ProdSchema = Prod{[Name = "PROD", Kind = "Schema"]}[Data],
-				    Data = ProdSchema{[Name = "DIM_DATE", Kind = "Table"]}[Data]
-				in
-				    Data
+				GoldTable("dim_date")

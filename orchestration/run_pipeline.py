@@ -29,6 +29,7 @@ from ingestion.pipeline import run as run_ingestion  # noqa: E402
 
 DBT_DIR = PROJECT_ROOT / "dbt_project"
 HEALTH_FILE = PROJECT_ROOT / "logs" / "pipeline_health.json"
+BI_EXPORT_DIR = PROJECT_ROOT / "data" / "bi"
 
 # Quarterly backfill: the first date loads the seller baseline (no orders yet),
 # then each date loads the previous quarter's orders and the new seller tiers.
@@ -94,6 +95,17 @@ def main() -> None:
         except subprocess.CalledProcessError:
             record_dbt_status("failed")
             raise
+
+        # Only reached when every test passed: refresh the Parquet extract that
+        # the local Power BI model reads (Snowflake is read directly instead).
+        if args.destination == "duckdb":
+            export_gold_for_bi()
+
+
+def export_gold_for_bi() -> None:
+    """Write the tested Gold tables to data/bi/*.parquet for Power BI Desktop."""
+    BI_EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    dbt("run-operation", "export_gold_for_bi", "--args", "{export_dir: ../data/bi}")
 
 
 if __name__ == "__main__":
