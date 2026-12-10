@@ -1,25 +1,29 @@
 # EU E-Commerce Margin Leakage Warehouse
 
-**Why does a growing European marketplace earn almost nothing on €4.1M of sales?**
+[![CI](https://github.com/revathyh95-harichandran/eu-ecommerce-margin-leakage-warehouse/actions/workflows/ci.yml/badge.svg)](https://github.com/revathyh95-harichandran/eu-ecommerce-margin-leakage-warehouse/actions/workflows/ci.yml)
+![dbt](https://img.shields.io/badge/dbt-SCD2%20%2B%20tests-FF694B) ![DuckDB](https://img.shields.io/badge/DuckDB-local%20%E2%82%AC0-FFF000) ![Snowflake](https://img.shields.io/badge/Snowflake-cloud--ready-29B5E8) ![Power BI](https://img.shields.io/badge/Power%20BI-RLS-F2C811)
 
-This repository is an end-to-end analytics engineering project for a multi-vendor EU marketplace (think
-Zalando Partner Program, About You or a Razor Group style brand portfolio). Gross sales look healthy, but
-net contribution margin is quietly eroding. I built a warehouse that finds where the money leaks, and that
-makes Operations and Finance agree on one number.
+**An EU marketplace sold €4.1M in a year but kept only 0.4 % of it. I built a warehouse that
+shows where the margin leaks. Refunds on late parcels alone cost €124k.**
+
+| Power BI: where does the margin leak? | Ops vs. Finance: a €165k gap, bridged line by line |
+|---|---|
+| ![Power BI margin overview](docs/images/powerbi_margin_overview.png) | ![Ops vs Finance bridge](docs/images/06_ops_finance_bridge.png) |
 
 | | Before (Ops dashboard + Finance spreadsheet) | After (this warehouse) |
 |---|---|---|
 | Net contribution margin | Unknown, "around 5 %" | **0.4 %** measured; **5.1 %** before refunds |
 | Biggest controllable leak | Not visible | **€124k** in refunds on late deliveries |
-| Last-mile SLA breach rate | Not tracked per root cause | **19.1 %**, split into carrier vs. seller cause |
-| Worst carrier | Gut feeling | CityHop Couriers: **29.5 %** breach rate vs. 14.8 % for NordParcel |
-| Ops vs. Finance gap | €165k, nobody can explain it | Fully bridged, with **€8.9k** left over (rows held in the quarantine table) |
+| Worst carrier | Gut feeling | CityHop: **29.5 %** late vs. 14.8 % for NordParcel |
+| Ops vs. Finance gap | €165k, nobody can explain it | Bridged, **€8.9k** left (rows held in quarantine) |
 | Seller tier history | Overwritten every quarter | SCD Type 2: tier and commission **as of the order date** |
 
-All numbers come from a 12-month synthetic dataset (Jul 2025 – Jun 2026, 48,562 orders, 8 EU markets). See
-[docs/before_after_impact.md](docs/before_after_impact.md) for the full story.
+12 months of synthetic data (Jul 2025 – Jun 2026): 48,562 orders, 8 EU markets. Full story: [docs/before_after_impact.md](docs/before_after_impact.md).
 
-![Margin waterfall](docs/images/01_margin_waterfall.png)
+**Stack:** Python (dlt, Pydantic) · DuckDB · dbt (snapshots, 107 nodes incl. tests) · Power BI (TMDL, DAX, RLS) ·
+Airflow DAG · Terraform for Snowflake eu-central-1 · GitHub Actions (pytest, sqlfluff, bandit)
+
+Built by **Revathy Harichandran** · [LinkedIn](https://www.linkedin.com/in/revathy-harichandran) · [GitHub](https://github.com/revathyh95-harichandran)
 
 ---
 
